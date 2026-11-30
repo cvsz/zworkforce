@@ -3,7 +3,7 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
     <WindowsAppSdkVersion>2.3.1</WindowsAppSdkVersion>
-    <WindowsSdkBuildToolsVersion>10.0.26100.8249</WindowsSdkBuildToolsVersion>
+    <WindowsSdkBuildToolsVersion>10.0.28000.2957</WindowsSdkBuildToolsVersion>
     <WindowsSdkMsixVersion>1.7.260610101</WindowsSdkMsixVersion>
     <SystemSecurityPermissionsVersion>8.0.0</SystemSecurityPermissionsVersion>
     <SystemWindowsExtensionsVersion>8.0.0</SystemWindowsExtensionsVersion>
