@@ -2,7 +2,7 @@
 ## Autonomous AI Virtual Idol YouTube Studio & Multi-Agent Production Platform
 **Version:** 1.0  
 **Organization:** ZEAZDEV COMPANY LIMITED  
-**Target System:** zworkforce — ZEAZDEV AI Operating System  
+**Target System:** zmovie — ZEAZDEV AI Video Operating System  
 **Execution Mode:** Inspect → Plan → Implement → Test → Verify → Release
 
 ---
@@ -46,7 +46,7 @@ Never fabricate external actions, successful rendering, API authentication, publ
 
 Target repository:
 
-https://github.com/cvsz/zworkforce
+https://github.com/cvsz/zmovie
 
 Before implementing:
 
@@ -652,7 +652,7 @@ Do not store binary videos directly in PostgreSQL unless a specific architectura
 
 # 15. CONTROL PANEL
 
-Build within the existing zworkforce UI architecture.
+Build within the existing zmovie UI architecture.
 
 Required pages:
 

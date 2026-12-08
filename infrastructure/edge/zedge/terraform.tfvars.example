@@ -1,0 +1,63 @@
+# Copy to terraform.tfvars and fill in real values.
+# Never commit terraform.tfvars containing real tokens.
+
+cloudflare_api_token  = "PASTE_YOUR_SCOPED_CLOUDFLARE_API_TOKEN_HERE"
+cloudflare_account_id = "PASTE_YOUR_32_HEX_ACCOUNT_ID"
+cloudflare_zone_id    = "PASTE_YOUR_32_HEX_ZONE_ID"
+cloudflare_tunnel_id  = "PASTE_YOUR_TUNNEL_ID_OR_32_HEX"
+
+company_domain = "zeaz.dev"
+company_name   = "ZEAZ"
+
+# SSL/TLS settings
+ssl_mode        = "full"      # full = encrypted tunnel to origin (recommended)
+min_tls_version = "1.2"       # minimum TLS version on Cloudflare edge
+
+# Company services exposed via Cloudflare Tunnel (proxied CNAME)
+# Keep only important subdomains. Other app service packages live under
+# www.zeaz.dev/ with path-based routing.
+company_services = {
+  "zcoder.zeaz.dev" = {
+    service     = "http://127.0.0.1:8420"
+    department  = "engineering"
+    description = "ZCoder AI Coding Assistant & WebApp"
+  }
+  "api.zcoder.zeaz.dev" = {
+    service     = "http://127.0.0.1:8088"
+    path        = "^/api(/.*)?$"
+    department  = "engineering"
+    description = "ZCoder FastAPI Backend API"
+  }
+  "auth.zeaz.dev" = {
+    service     = "http://127.0.0.1:8080"
+    department  = "security"
+    description = "ZEAZ Authentication Portal"
+  }
+  "www.zeaz.dev" = {
+    service     = "http://127.0.0.1:8420"
+    department  = "engineering"
+    description = "Company portal — all other app service packages under /app-name/"
+  }
+}
+
+# Private/internal company records (non-proxied A records) — critical only.
+company_private_records = {
+  "zwsl.zeaz.dev" = {
+    ip        = "192.168.1.100"
+    department = "infrastructure"
+    comment   = "ZWSL service on local machine 192.168.1.100"
+  }
+  "ha-a.zeaz.dev" = {
+    ip        = "192.168.74.134"
+    department = "infrastructure"
+    comment   = "HA node A private IP"
+  }
+  "ha-b.zeaz.dev" = {
+    ip        = "192.168.74.135"
+    department = "infrastructure"
+    comment   = "HA node B private IP"
+  }
+}
+
+# Zero Trust Access is disabled — all services are open via Cloudflare Tunnel.
+manage_tunnel_config = false
