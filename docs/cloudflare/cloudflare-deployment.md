@@ -1,5 +1,7 @@
 # Deploy Moopiew through Cloudflare Tunnel
 
+> **Cloudflare Free-Only Policy:** This deployment uses only Cloudflare Free-tier features (proxied DNS CNAMEs, Cloudflare Tunnel, Free Zero Trust Access, and Free custom WAF/rate-limit rules). Do not provision paid Cloudflare features (Managed WAF, Load Balancing, Argo, Bot Management, Logpush, Workers Paid, or Durable Objects).
+
 The project uses the same split of responsibilities as z-platform:
 
 1. Terraform owns the proxied DNS CNAMEs for the public application hosts,

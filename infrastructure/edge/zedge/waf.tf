@@ -1,30 +1,11 @@
 # =============================================================================
-# Cloudflare WAF — zeaz.dev (Company Domain Edge Protection)
+# Cloudflare WAF — zeaz.dev (Company Domain Edge Protection — Free Plan Only)
 #
-# ตั้งค่ากฎหมายหลักระดับ zone เพื่อป้องกันการโจมตีทั่วไป
+# ตั้งค่ากฎระดับ zone เพื่อป้องกันการโจมตีทั่วไป (Free-compatible custom rules)
 # ก่อนส่งทราฟฟิกไปยัง origin ผ่าน Cloudflare Tunnel
+# Note: Managed WAF rulesets (http_request_firewall_managed / cf.waf.score)
+# require a paid Cloudflare plan and are disabled under the Free-only policy.
 # =============================================================================
-
-# WAF ruleset — โหมดโจมตีทั่วไป (OWASP Top 10, SQLi, XSS, ฯลฯ)
-resource "cloudflare_ruleset" "company_waf_managed" {
-  zone_id = var.cloudflare_zone_id
-  name    = "ZEAZ Company WAF Managed Rules"
-  kind    = "zone"
-  phase   = "http_request_firewall_managed"
-
-  rules = [
-    {
-      action      = "challenge"
-      expression  = "(cf.waf.score >= 50 and cf.waf.score <= 59) and not (cf.client.bot)"
-      description = "Challenge requests with medium WAF score (potential attack)"
-    },
-    {
-      action      = "block"
-      expression  = "(cf.waf.score >= 60) and not (cf.client.bot)"
-      description = "Block requests with high WAF score (confirmed attack)"
-    },
-  ]
-}
 
 # WAF custom ruleset — ป้องกันเฉพาะสำหรับบริษัท
 resource "cloudflare_ruleset" "company_waf_custom" {
