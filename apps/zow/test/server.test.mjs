@@ -3,7 +3,7 @@ import test from "node:test";
 
 import { createZowServer, requestDeploy, requestShell, validateProject } from "../server.mjs";
 
-const env = { Z_PLATFORM_WORKSPACE_RUNTIME_URL: "http://runtime", Z_PLATFORM_SERVICE_TOKEN: "service-token" };
+const env = { Z_PLATFORM_WORKSPACE_RUNTIME_URL: "http://runtime", Z_PLATFORM_SERVICE_TOKEN: "service-token", ZOW_OPERATOR_TOKEN: "operator-secret" };
 
 async function request(server, path, options = {}) {
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
@@ -50,7 +50,7 @@ test("API propagates runtime rejection without local execution", async () => {
   });
   const response = await request(server, "/api/shell", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { Authorization: "Bearer operator-secret", "Content-Type": "application/json" },
     body: JSON.stringify({ command: "npm test" }),
   });
   assert.equal(response.status, 400);
@@ -79,4 +79,42 @@ test("API enforces ZOW_OPERATOR_TOKEN when configured", async () => {
     body: JSON.stringify({ project_id: "p1", files: [] }),
   });
   assert.equal(authed.status, 200);
+});
+
+
+test("API fails closed when operator token configuration is missing", async () => {
+  let forwarded = false;
+  const server = createZowServer({
+    env: { Z_PLATFORM_WORKSPACE_RUNTIME_URL: "http://runtime", Z_PLATFORM_SERVICE_TOKEN: "service-token" },
+    fetchImpl: async () => {
+      forwarded = true;
+      return Response.json({ status: "unexpected" });
+    },
+  });
+  const response = await request(server, "/api/projects/validate", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ project_id: "p1", files: [] }),
+  });
+  assert.equal(response.status, 401);
+  assert.deepEqual(await response.json(), { error: "Unauthorized" });
+  assert.equal(forwarded, false);
+});
+
+test("API rejects an incorrect operator token without forwarding", async () => {
+  let forwarded = false;
+  const server = createZowServer({
+    env,
+    fetchImpl: async () => {
+      forwarded = true;
+      return Response.json({ status: "unexpected" });
+    },
+  });
+  const response = await request(server, "/api/deploy", {
+    method: "POST",
+    headers: { Authorization: "Bearer wrong-token", "Content-Type": "application/json" },
+    body: JSON.stringify({ target: "staging" }),
+  });
+  assert.equal(response.status, 401);
+  assert.equal(forwarded, false);
 });

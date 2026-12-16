@@ -13,13 +13,12 @@ function send(response, status, body, type = "application/json; charset=utf-8") 
 
 function verifyOperatorAuth(request, env) {
   const expected = env.ZOW_OPERATOR_TOKEN;
-  const requireAuth = env.ZOW_REQUIRE_AUTH === "true" || Boolean(expected);
-  if (!requireAuth) return true;
-  if (!expected) return false;
+  if (typeof expected !== "string" || expected.length === 0) return false;
+
   const supplied = request.headers.authorization?.replace(/^Bearer\s+/i, "") || "";
   const a = Buffer.from(supplied);
   const b = Buffer.from(expected);
-  return supplied.length > 0 && a.length === b.length && timingSafeEqual(a, b);
+  return a.length > 0 && a.length === b.length && timingSafeEqual(a, b);
 }
 
 async function readJson(request) {
