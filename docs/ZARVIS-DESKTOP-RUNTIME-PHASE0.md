@@ -63,7 +63,7 @@ The following documents explicitly mark the computer-use implementation as exper
 - `docs/SAGI-ATOMIC-EXECUTION.md`
 - `docs/SAGI-COMPUTER-EXECUTION-GATES.md`
 - `docs/SAGI-CANONICAL-APPROVAL-INTEGRATION.md`
-- `docs/SAGI-PRODUCTION-ADMISSION.md)
+- `docs/SAGI-PRODUCTION-ADMISSION.md`)
 
 The browser runtime denies interactive actions. The session guard is a snapshot preflight, not atomic authorization consumption. The SQLite claim store is explicitly a local reference adapter. The canonical browser-effect adapter lacks a worker fencing generation in its completion contract. Browser request interception is not a substitute for network-level egress enforcement. These are hard constraints, not documentation-only caveats.
 
