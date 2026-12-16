@@ -286,3 +286,25 @@ Do not add a parallel scheduler, identity service, approval database, audit ledg
 - No production infrastructure, desktop session, local model or runtime was accessed.
 
 **Phase 0 recommendation:** accept this architecture direction, merge the specification through normal governance, then implement Phase 1 as a Windows observe-only vertical slice. Do not enable real input actions until Phase 2's canonical approval, fencing, freshness, stop and isolated E2E gates are complete.
+
+
+## 13. Related Phase 0 decision and integration artifacts
+
+This audit/specification is governed by the following Phase 0 documents, all proposed for independent review and not implementation authorization:
+
+- [Architecture Decisions — ADR-006 through ADR-012](architecture/ARCHITECTURE-DECISIONS.md#adr-006-canonical-zeazdev-desktop-runtime-boundary)
+  - Canonical `packages/zarvis/` ownership and reuse of existing authorities.
+  - Separation of isolated Playwright browser automation and native Windows desktop observation.
+  - Windows user-session capture with Windows.Graphics.Capture and UI Automation; Phase 1 input remains disabled.
+  - Local inference as an advisory provider adapter, not an execution authority.
+  - Local-only authenticated Windows-to-WSL transport.
+  - MCP tools remain behind the existing allowlist, policy and audit boundary.
+  - Phase gates and no automatic authorization to begin Phase 1.
+- [Z.A.R.V.I.S. Desktop Control Integration Specification](ZARVIS-DESKTOP-CONTROL-INTEGRATION.md)
+  - Verified existing component ownership and current limitations.
+  - Proposed session, consent, frame, observation, future action, approval, lease and stop contracts.
+  - Transport, MCP tool catalog, privacy, error model, resource budgets, test matrix and Phase 1 acceptance criteria.
+
+### Phase 0 scope confirmation
+
+The documents above add architecture and integration detail only. This PR still contains no desktop runtime source code, package/dependency changes, contract schema changes, database migration, secret, deployment, infrastructure operation or feature-flag enablement. Proposed MCP tool names are not implemented tools. Phase 1 implementation remains blocked until this Phase 0 PR is merged through exact-head CI/security checks and independent `policedbc` review.
