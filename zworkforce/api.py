@@ -371,9 +371,14 @@ class App:
                         return self._json(200, payload)
                 if path.startswith("/api/v1/content-styles"):
                     from .content_styles_api import content_styles_get as _cs_get
-                    handled, payload = _cs_get(app, tenant_id, path, q)
-                    if handled:
-                        return self._json(200, payload)
+                    _cs_result = _cs_get(app, tenant_id, path, q)
+                    _cs_handled, _cs_payload = _cs_result[0], _cs_result[1]
+                    _cs_status = _cs_result[2] if len(_cs_result) > 2 else 200
+                    if _cs_handled:
+                        if isinstance(_cs_payload, dict) and _cs_payload.get("_error"):
+                            _ec, _em = _cs_payload["_error"]
+                            return self._error(_cs_status, _ec, _em)
+                        return self._json(_cs_status, _cs_payload)
                 if path.startswith("/api/v1/zeazverse/"):
                     from .zeazverse_api import zeazverse_get as _zv_get
                     handled, payload = _zv_get(app, tenant_id, path, q)
