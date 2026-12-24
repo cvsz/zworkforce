@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Z.A.R.V.I.S. product suite",
-  "packageManager": "pnpm@11.4.0",
+  "packageManager": "pnpm@11.28.5",
   "scripts": {
     "build": "pnpm -r --if-present build",
     "test": "pnpm -r --workspace-concurrency=1 --if-present test && node --test scripts/test/*.test.mjs apps/zvoice/test/*.test.mjs services/voice-gateway/test/*.test.mjs",
