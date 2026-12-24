@@ -19,7 +19,7 @@ for (const [name, workflow, checkoutMajor] of [
     assert.match(workflow, new RegExp(`uses:\\s*actions/checkout@v${checkoutMajor}`));
     assert.match(workflow, /uses:\s*actions\/setup-node@v7/);
     assert.match(workflow, /uses:\s*pnpm\/action-setup@[0-9a-f]{40}\s*# v6\.0\.10/);
-    assert.match(workflow, /version:\s*11\.4\.0/);
+    assert.match(workflow, /version:\s*11\.28\.5/);
     assert.match(workflow, /node-version:\s*24/);
     assert.match(workflow, /package-manager-cache:\s*false/);
     assert.match(workflow, /run:\s*pnpm install --ignore-scripts/);

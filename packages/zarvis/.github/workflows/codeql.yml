@@ -71,7 +71,7 @@ jobs:
       if: matrix.language == 'javascript-typescript'
       uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
       with:
-        version: 11.4.0
+        version: 11.28.5
 
     - name: Install JavaScript dependencies for analysis
       if: matrix.language == 'javascript-typescript'

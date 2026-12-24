@@ -24,7 +24,7 @@ tools/      Developer and operator tooling
 ## Validation
 
 ```bash
-pnpm install --frozen-lockfile
+corepack pnpm@11.28.5 install --frozen-lockfile
 pnpm peers check
 pnpm test
 ```
