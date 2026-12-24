@@ -24,7 +24,7 @@ test("every Z.A.R.V.I.S. workflow pins the patched pnpm release", async () => {
     const workflow = await readFile(path, "utf8");
     assert.match(
       workflow,
-      /pnpm\/action-setup@[0-9a-f]{40}[\s\S]{0,180}?version:\s*["\x27]?11\.28\.5/,
+      /pnpm\/action-setup@[0-9a-f]{40}[\s\S]{0,180}?version:\s*["']?11\.28\.5/,
       path,
     );
   }
@@ -32,10 +32,11 @@ test("every Z.A.R.V.I.S. workflow pins the patched pnpm release", async () => {
 
 test("OIDC and attestation permissions are limited to the SBOM job", async () => {
   const validateWorkflow = await readFile(workflowPaths[2], "utf8");
-  assert.match(validateWorkflow, /^permissions:\\n  contents: read\\n/m);
-  assert.doesNotMatch(validateWorkflow.slice(0, validateWorkflow.indexOf("jobs:")), /id-token:\\s*write|attestations:\\s*write/);
-  const sbomJob = validateWorkflow.match(/  sbom:\\n([\\s\\S]*?)(?=\\n  [a-z0-9_-]+:\\n|$)/);
+  const topLevelPermissions = validateWorkflow.split("jobs:", 1)[0];
+  assert.match(topLevelPermissions, /permissions:\s*\n  contents: read\s*\n/);
+  assert.doesNotMatch(topLevelPermissions, /id-token:\s*write|attestations:\s*write/);
+  const sbomJob = validateWorkflow.match(/  sbom:\s*\n([\s\S]*?)(?=\n  [a-z0-9_-]+:\s*\n|$)/);
   assert.ok(sbomJob, "SBOM job must exist");
-  assert.match(sbomJob[1], /id-token:\\s*write/);
-  assert.match(sbomJob[1], /attestations:\\s*write/);
+  assert.match(sbomJob[1], /id-token:\s*write/);
+  assert.match(sbomJob[1], /attestations:\s*write/);
 });
