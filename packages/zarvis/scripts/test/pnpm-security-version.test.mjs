@@ -5,7 +5,7 @@ import test from "node:test";
 
 const packagePath = fileURLToPath(new URL("../../package.json", import.meta.url));
 const workflowPaths = [
-  "../../.github/workflows/zarvis.yml",
+  "../../../.github/workflows/zarvis.yml",
   "../../.github/workflows/ci.yml",
   "../../.github/workflows/validate.yml",
   "../../.github/workflows/deploy-zeaz-web.yml",
@@ -24,7 +24,7 @@ test("every Z.A.R.V.I.S. workflow pins the patched pnpm release", async () => {
     const workflow = await readFile(path, "utf8");
     assert.match(
       workflow,
-      /pnpm\/action-setup@[0-9a-f]{40}[\s\S]{0,180}?version:\s*11\.28\.5/,
+      /pnpm\/action-setup@[0-9a-f]{40}[\s\S]{0,180}?version:\s*["\x27]?11\.28\.5/,
       path,
     );
   }
