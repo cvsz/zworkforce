@@ -5,7 +5,7 @@ import test from "node:test";
 
 const packagePath = fileURLToPath(new URL("../../package.json", import.meta.url));
 const workflowPaths = [
-  "../../../.github/workflows/zarvis.yml",
+  "../../../../.github/workflows/zarvis.yml",
   "../../.github/workflows/ci.yml",
   "../../.github/workflows/validate.yml",
   "../../.github/workflows/deploy-zeaz-web.yml",
