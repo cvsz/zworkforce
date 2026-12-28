@@ -3,7 +3,11 @@ import test from "node:test";
 
 import { createZowServer, requestDeploy, requestShell, validateProject } from "../server.mjs";
 
-const env = { Z_PLATFORM_WORKSPACE_RUNTIME_URL: "http://runtime", Z_PLATFORM_SERVICE_TOKEN: "service-token" };
+const env = {
+  Z_PLATFORM_WORKSPACE_RUNTIME_URL: "http://runtime",
+  Z_PLATFORM_SERVICE_TOKEN: "service-token",
+  ZOW_OPERATOR_TOKEN: "operator-test-secret",
+};
 
 async function request(server, path, options = {}) {
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
@@ -50,11 +54,30 @@ test("API propagates runtime rejection without local execution", async () => {
   });
   const response = await request(server, "/api/shell", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { Authorization: "Bearer operator-test-secret", "Content-Type": "application/json" },
     body: JSON.stringify({ command: "npm test" }),
   });
   assert.equal(response.status, 400);
   assert.deepEqual(await response.json(), { error: "shell requires explicit approval" });
+});
+
+test("API denies requests when operator token is not configured without calling runtime", async () => {
+  let calls = 0;
+  const server = createZowServer({
+    env: { Z_PLATFORM_WORKSPACE_RUNTIME_URL: "http://runtime", Z_PLATFORM_SERVICE_TOKEN: "service-token" },
+    fetchImpl: async () => {
+      calls += 1;
+      return Response.json({ status: "unexpected" });
+    },
+  });
+  const response = await request(server, "/api/shell", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ command: "id" }),
+  });
+  assert.equal(response.status, 401);
+  assert.deepEqual(await response.json(), { error: "Unauthorized" });
+  assert.equal(calls, 0);
 });
 
 test("API enforces ZOW_OPERATOR_TOKEN when configured", async () => {
