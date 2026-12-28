@@ -13,8 +13,6 @@ function send(response, status, body, type = "application/json; charset=utf-8") 
 
 function verifyOperatorAuth(request, env) {
   const expected = env.ZOW_OPERATOR_TOKEN;
-  const requireAuth = env.ZOW_REQUIRE_AUTH === "true" || Boolean(expected);
-  if (!requireAuth) return true;
   if (!expected) return false;
   const supplied = request.headers.authorization?.replace(/^Bearer\s+/i, "") || "";
   const a = Buffer.from(supplied);
